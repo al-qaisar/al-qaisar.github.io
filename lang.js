@@ -9,15 +9,15 @@
 
   var PACKAGES = {
     secretary: { min: 300, max: 500, monthlyMin: 30, monthlyMax: 50,
-      ar: "سكرتير العملاء الذكي", en: "Smart client secretary",
+      ar: "ديوان القيصر · سكرتير العملاء الذكي", en: "The Qaisar Diwan · Smart client secretary",
       arText: "يستقبل طلبات عملائك ويرتبها ويجهز مسودة الرد، وما يطلع شيء إلا بموافقتك.",
       enText: "Takes in client requests, organises them and drafts replies. Nothing goes out without your approval." },
     booking: { min: 200, max: 400,
-      ar: "نظام الحجوزات والمواعيد", en: "Booking & appointments system",
+      ar: "موعد القيصر · نظام الحجوزات والمواعيد", en: "Qaisar Appointment · Booking & appointments",
       arText: "حجوزاتك ومواعيدك في مكان واحد، بجدول واضح وبدون رسائل ضائعة.",
       enText: "Bookings and appointments in one place, with a clear schedule and no lost messages." },
     inventory: { min: 150, max: 300,
-      ar: "أتمتة المخزون والحسابات", en: "Inventory & accounting automation",
+      ar: "ميزان القيصر · أتمتة المخزون والحسابات", en: "The Qaisar Balance · Inventory & accounting",
       arText: "متابعة الداخل والخارج وملخصات وتقارير واضحة بدل الإدخال اليدوي المتكرر.",
       enText: "In/out tracking with clear summaries and reports instead of repetitive manual entry." },
     custom: { min: 0, max: 0,
@@ -80,7 +80,7 @@
       title.textContent = l === "ar" ? only.ar : only.en;
       text.textContent = l === "ar" ? only.arText : only.enText;
     } else if (keys.length === 0) {
-      title.textContent = l === "ar" ? "الرسم الهندسي CAD" : "CAD drafting";
+      title.textContent = l === "ar" ? "مسطرة القيصر · الرسم الهندسي CAD" : "The Qaisar Ruler · CAD drafting";
       text.textContent = l === "ar"
         ? "مخططات ثنائية الأبعاد على AutoCAD، نظيفة ودقيقة، والسعر باللوحة."
         : "Clean, accurate 2D drawings in AutoCAD, priced per sheet.";
@@ -114,8 +114,8 @@
     document.documentElement.lang = next;
     document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     document.title = next === "ar"
-      ? "القيصر | Al-Qaisar · حلول هندسية وأتمتة ذكية"
-      : "Al-Qaisar | القيصر · CAD & AI automation";
+      ? "القيصر | Al-Qaisar · ما بنبيع أدوات، بنبني نظام شغل"
+      : "Al-Qaisar | القيصر · We build work systems, not tools";
     document.querySelectorAll(".wa-link").forEach(function (a) {
       a.href = waLink(MESSAGES[next]);
     });
