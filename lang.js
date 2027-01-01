@@ -44,7 +44,7 @@
   }
 
   function money(min, max) {
-    if (min === 0 && max === 0) return "$0";
+    if (min === 0 && max === 0) return lang() === "ar" ? "يُحدد بعد الاستشارة المجانية" : "Set after the free consultation";
     if (min === max) return "$" + min;
     return "$" + min + "–" + max;
   }
@@ -91,21 +91,39 @@
         : "A combination built around your work. If the scope grows, ask about the $600–900 full bundle and the founding discount for our first 3 clients.";
     }
 
-    document.getElementById("calcTotal").textContent = money(min, max);
+    var hasCustom = !!selected.custom;
+    var hasPriced = max > 0;
+    var totalEl = document.getElementById("calcTotal");
+    if (names.length === 0) {
+      totalEl.textContent = l === "ar" ? "اختر أولاً" : "Pick an option first";
+      totalEl.removeAttribute("dir");
+    } else if (!hasPriced) {
+      totalEl.textContent = l === "ar" ? "يُحدد بعد الاستشارة المجانية" : "Set after the free consultation";
+      totalEl.removeAttribute("dir");
+    } else {
+      totalEl.textContent = money(min, max) + (hasCustom ? (l === "ar" ? " + نظام خاص يُحدد بعد الاستشارة المجانية" : " + custom system set after the free consultation") : "");
+      totalEl.removeAttribute("dir");
+    }
     document.getElementById("calcMonthly").textContent = mMax > 0
       ? (l === "ar" ? "+ " + money(mMin, mMax) + " شهرياً" : "+ " + money(mMin, mMax) + " / month")
       : "";
 
-    var estimate = money(min, max) + (mMax > 0 ? " + " + money(mMin, mMax) + (l === "ar" ? " شهرياً" : "/month") : "");
+    var estimate = hasPriced
+      ? money(min, max) + (mMax > 0 ? " + " + money(mMin, mMax) + (l === "ar" ? " شهرياً" : "/month") : "")
+      : "";
     var msg;
     if (names.length === 0) {
       msg = MESSAGES[l];
     } else if (l === "ar") {
-      msg = "السلام عليكم، جيتكم من موقع القيصر واخترت: " + names.join(" + ") +
-            ". التقدير الظاهر لي " + estimate + ". داير أعرف الخطوة الجاية.";
+      msg = "السلام عليكم، جيتكم من موقع القيصر واخترت: " + names.join(" + ") + ". " +
+            (hasPriced ? "التقدير الظاهر لي " + estimate + ". " : "") +
+            (hasCustom ? "تقدير النظام الخاص يُحدد بعد الاستشارة المجانية. " : "") +
+            "داير أعرف الخطوة الجاية.";
     } else {
-      msg = "Hello, I came from the Al-Qaisar website and I chose: " + names.join(" + ") +
-            ". The estimate shown was " + estimate + ". I would like to know the next step.";
+      msg = "Hello, I came from the Al-Qaisar website and I chose: " + names.join(" + ") + ". " +
+            (hasPriced ? "The estimate shown was " + estimate + ". " : "") +
+            (hasCustom ? "The custom system estimate is to be determined after the free consultation. " : "") +
+            "I would like to know the next step.";
     }
     document.getElementById("calcWa").href = waLink(msg);
   }

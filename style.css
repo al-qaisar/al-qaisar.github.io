@@ -334,16 +334,21 @@ html{scroll-behavior:auto}
 .seal-band p{margin:0;color:var(--muted)}
 .sig-name{color:var(--gold2)!important;font-weight:900;letter-spacing:.03em;margin:0 0 4px!important;font-size:.95rem}
 .sig-name::before{content:"♛ ";color:var(--gold)}
-.founder-section{background:linear-gradient(180deg,transparent,rgba(167,139,250,.05),transparent)}
-.founder-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
-.founder-seal{display:grid;place-items:center;gap:20px;padding:44px 20px;border:1px solid var(--line2);border-radius:34px;background-image:linear-gradient(rgba(227,179,65,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(227,179,65,.08) 1px,transparent 1px);background-size:36px 36px}
-.founder-cross{color:var(--gold2);letter-spacing:.5em;font-weight:900}
-.founder-worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
-.founder-worlds article{border:1px solid var(--line2);border-radius:20px;padding:22px;background:var(--panel);transition:transform .35s var(--ease)}
-.founder-worlds article:hover{transform:translateY(-5px)}
-.founder-worlds b{color:var(--gold2);font-size:1.3rem}
-.founder-worlds h3{margin:8px 0 6px;font-size:1.08rem}
-.founder-worlds p{margin:0;color:var(--muted);font-size:.95rem}
-.founder-note{border-inline-start:4px solid var(--gold);padding-inline-start:18px;color:var(--ink);font-weight:700;font-size:1.08rem;margin:0}
-@media(max-width:980px){.method-grid{grid-template-columns:1fr}.founder-grid{grid-template-columns:1fr}.founder-worlds{grid-template-columns:1fr}}
 @media(max-width:640px){.seal-band{flex-direction:column;text-align:center;padding:28px 20px}.seal{width:78px;height:78px}.seal.big{width:118px;height:118px}}
+
+/* Hero logo protection: crown stays clean above every decorative layer */
+.hero-stage{isolation:isolate}
+.blueprint,.ring,.circuit{z-index:0;pointer-events:none}
+.circuit{opacity:.45}
+.hero-logo{position:relative;z-index:3}
+.float-card{z-index:4;max-width:46%}
+.fc-1{inset:0 auto auto 0}
+.fc-2{inset:auto 0 4% auto}
+.fc-3{inset:auto auto 0 0}
+@media(max-width:640px){
+  .hero-logo{width:min(300px,76%)}
+  .float-card{max-width:52%}
+  .fc-1{inset:0 auto auto 0}
+  .fc-2{inset:auto 0 2% auto}
+  .fc-3{inset:auto auto 0 0}
+}
